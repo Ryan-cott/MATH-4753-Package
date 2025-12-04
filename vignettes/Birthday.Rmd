@@ -1,0 +1,50 @@
+---
+title: "Birthday"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Birthday}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753F25ryanC)
+```
+# The mathematical derivation of the probability that two or more people in a class of size n have the same birthday
+  First, find the probability that $n$ people do not share a birthday, then subtract from 1.
+The probability that the first person will not share a birthday with anyone else is $365/365$, the second is $364/365$, until the nth person has a $365-n+1/365$ chance of sharing a birthday with anyone else.
+
+therefore, $P(matching) = 1- (365*364*363*...*365−n+1))/365^n$ = $ 1-(365!/((365-n)!365^n)$
+
+# The reformulation of this probability using lfactorial and lchoose
+To avoid overflow, we use lfactorial and lchoose, to write this into r. the formula becomes 
+
+```{r, eval = FALSE}
+ 1 - exp(lchoose(365,x) - lfactorial(x) - x*log(365))
+
+```
+
+
+# The R function that will produce this probability 
+therefore, the function birthday is defined as 
+
+```{r}
+
+birthday <- function(x){
+  1 - exp(lchoose(365,x) - lfactorial(x) - x*log(365))
+}
+
+```
+
+# birthday(n = 20:25)
+```{r}
+birthday(20:25)
+
+```
